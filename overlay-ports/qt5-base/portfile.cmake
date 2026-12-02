@@ -41,6 +41,7 @@ endif()
 
 set(PATCHES
     patches/android.diff
+    patches/android-support-macros.diff
     patches/androiddeployqt-54c9596.diff
     patches/winmain_pro.patch          #Moves qtmain to manual-link
     patches/windows_prf.patch          #fixes the qtmain dependency due to the above move

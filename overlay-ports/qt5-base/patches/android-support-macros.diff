@@ -1,0 +1,27 @@
+diff --git a/src/corelib/Qt5AndroidSupport.cmake b/src/corelib/Qt5AndroidSupport.cmake
+index 8ed9d7b..eee38a5 100644
+--- a/src/corelib/Qt5AndroidSupport.cmake
++++ b/src/corelib/Qt5AndroidSupport.cmake
+@@ -96,7 +96,7 @@ if (NOT ${PROJECT_NAME}-MultiAbiBuild)
+   endif()
+ 
+   find_program(ANDROID_DEPLOY_QT androiddeployqt)
+-  get_filename_component(QT_DIR ${ANDROID_DEPLOY_QT}/../../ ABSOLUTE)
++  get_filename_component(QT_DIR ${ANDROID_DEPLOY_QT}/../../../../ ABSOLUTE)
+ 
+   unset(QT_ANDROID_ARCHITECTURES)
+   foreach(abi IN LISTS ANDROID_ABIS)
+@@ -140,11 +140,11 @@ if (NOT ${PROJECT_NAME}-MultiAbiBuild)
+     set(JAVA_HOME $ENV{JAVA_HOME} CACHE INTERNAL "Saved JAVA_HOME variable")
+   endif()
+   if (JAVA_HOME)
+-    set(android_deploy_qt_jdk "--jdk ${JAVA_HOME}")
++    set(android_deploy_qt_jdk --jdk "${JAVA_HOME}")
+   endif()
+ 
+   if (ANDROID_SDK_PLATFORM)
+-    set(android_deploy_qt_platform "--android-platform ${ANDROID_SDK_PLATFORM}")
++    set(android_deploy_qt_platform --android-platform "${ANDROID_SDK_PLATFORM}")
+   endif()
+ 
+   if(NOT TARGET apk)
