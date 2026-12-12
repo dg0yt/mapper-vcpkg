@@ -205,6 +205,15 @@ runs:
         set -e
         rm -Rf cache/downloads/tools
 
+    - name: Create asset caching instructions
+      if: ${{ steps.restore-export.outputs.cache-hit != 'true' && always() }}
+      shell: bash
+      env:
+        VCPKG_DOWNLOADS: ${{ github.workspace }}/cache/downloads
+      run: |
+        cmake "-DSCAN_DIR=${VCPKG_DOWNLOADS}" "-DPREFIX=2026-12" -Pmapper-vcpkg-assets.cmake
+        true
+
     - name: Save vcpkg assets
       if: ${{ steps.restore-export.outputs.cache-hit != 'true' && always() }}
       uses: actions/cache/save@v5
